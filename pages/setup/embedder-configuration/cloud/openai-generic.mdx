@@ -1,0 +1,87 @@
+---
+title: "OpenAI (Generic) Embedder"
+description: "The Generic OpenAI embedder connects AnythingLLM to any embedding provider with an OpenAI-compatible embeddings endpoint, such as AssetFeed."
+---
+
+import { Callout } from "nextra/components";
+import Image from "next/image";
+
+<Image
+  src="/images/anythingllm-setup/llm-configuration/cloud/openai-generic/header-image.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="OpenAI (Generic) Embedder"
+/>
+
+# OpenAI (Generic) Embedder
+
+<Callout type="error" emoji="️‼️">
+  **Caution!**
+
+    This is a developer-focused embedder provider - you should not use it unless you know what you are doing.
+
+</Callout>
+
+The `Generic` OpenAI embedder connects AnythingLLM to any embedding provider whose `/embeddings` endpoint is `OpenAI-compatible`, including a self-hosted server or a hosted API that AnythingLLM does not integrate with directly.
+
+You should only use this provider if you know the embedding provider you wish to use is OpenAI compatible and you understand what each input is for.
+
+## Connecting to OpenAI (Generic)
+
+You can update your configuration at any time in the **Settings**.
+
+| Setting                    | Environment variable                              | Purpose                                                                                                |
+| -------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Base URL                   | `EMBEDDING_BASE_PATH`                             | The API root. AnythingLLM sends requests to `<Base URL>/embeddings`.                                   |
+| Embedding Model            | `EMBEDDING_MODEL_PREF`                            | The exact model ID the endpoint serves.                                                                |
+| Max embedding chunk length | `EMBEDDING_MODEL_MAX_CHUNK_LENGTH`                | The maximum length of a text chunk, in characters.                                                     |
+| API Key                    | `GENERIC_OPEN_AI_EMBEDDING_API_KEY`               | The provider's API key. Optional.                                                                      |
+| Max concurrent Chunks      | `GENERIC_OPEN_AI_EMBEDDING_MAX_CONCURRENT_CHUNKS` | How many chunks AnythingLLM sends in one request. Defaults to `500`. Under **Show advanced settings**. |
+
+## Batch size
+
+AnythingLLM sends up to **Max concurrent Chunks** text chunks in each embeddings request, and `500` by default. If your provider accepts fewer inputs per request, set this value to the provider's limit; otherwise embedding a large document fails with a request error.
+
+## Example: AssetFeed
+
+[AssetFeed](https://assetfeed.com/) is a hosted API with an OpenAI-format embeddings endpoint. Its model `assetfeed/assetfeed-embed-v1` returns 1024-dimension vectors by default and accepts up to 64 inputs per request, so **Max concurrent Chunks** must be `64` or lower.
+
+1. Create an API key at [assetfeed.com/api-keys](https://assetfeed.com/api-keys). Free accounts get 100 credits a month; see [pricing](https://assetfeed.com/pricing).
+2. Choose **Generic OpenAI** as the embedder and enter:
+
+| Setting               | Value                                     |
+| --------------------- | ----------------------------------------- |
+| Base URL              | `https://api.assetfeed.com/api/v1/models` |
+| Embedding Model       | `assetfeed/assetfeed-embed-v1`            |
+| API Key               | your AssetFeed API key                    |
+| Max concurrent Chunks | `64`                                      |
+
+For a Docker or server install, set the same values in the environment:
+
+```bash
+EMBEDDING_ENGINE="generic-openai"
+EMBEDDING_BASE_PATH="https://api.assetfeed.com/api/v1/models"
+EMBEDDING_MODEL_PREF="assetfeed/assetfeed-embed-v1"
+EMBEDDING_MODEL_MAX_CHUNK_LENGTH=8192
+GENERIC_OPEN_AI_EMBEDDING_API_KEY="your-assetfeed-api-key"
+GENERIC_OPEN_AI_EMBEDDING_MAX_CONCURRENT_CHUNKS=64
+```
+
+You can check the key and model with the same request AnythingLLM sends:
+
+```bash
+curl https://api.assetfeed.com/api/v1/models/embeddings \
+  -H "Authorization: Bearer $ASSETFEED_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "assetfeed/assetfeed-embed-v1", "input": ["Hello, world"], "encoding_format": "float"}'
+```
+
+The response is an OpenAI-format list with one 1024-number `embedding` per input. Model details are on [assetfeed.com/models/embeddings](https://assetfeed.com/models/embeddings).
+
+<Callout type="warning" emoji="️⚠️">
+  **Changing embedders**
+
+    If you change the embedder after documents are embedded, you must delete and re-embed them. See [Embedder Configuration](/setup/embedder-configuration/overview).
+
+</Callout>
