@@ -1,6 +1,6 @@
 ---
 title: "OpenAI (Generic) Embedder"
-description: "The Generic OpenAI embedder connects AnythingLLM to any embedding provider with an OpenAI-compatible embeddings endpoint, such as AssetFeed."
+description: "The Generic OpenAI embedder connects AnythingLLM to any embedding provider with an OpenAI-compatible embeddings endpoint."
 ---
 
 import { Callout } from "nextra/components";
@@ -41,7 +41,7 @@ You can update your configuration at any time in the **Settings**.
 
 ## Batch size
 
-AnythingLLM sends up to **Max concurrent Chunks** text chunks in each embeddings request, and `500` by default. If your provider accepts fewer inputs per request, set this value to the provider's limit; otherwise embedding a large document fails with a request error.
+AnythingLLM sends up to **Max concurrent Chunks** text chunks in each embeddings request (`500` by default). If your provider accepts fewer inputs per request, set this value to the provider's limit; otherwise embedding a large document fails with a request error.
 
 ## Example: AssetFeed
 
@@ -63,7 +63,6 @@ For a Docker or server install, set the same values in the environment:
 EMBEDDING_ENGINE="generic-openai"
 EMBEDDING_BASE_PATH="https://api.assetfeed.com/api/v1/models"
 EMBEDDING_MODEL_PREF="assetfeed/assetfeed-embed-v1"
-EMBEDDING_MODEL_MAX_CHUNK_LENGTH=8192
 GENERIC_OPEN_AI_EMBEDDING_API_KEY="your-assetfeed-api-key"
 GENERIC_OPEN_AI_EMBEDDING_MAX_CONCURRENT_CHUNKS=64
 ```
