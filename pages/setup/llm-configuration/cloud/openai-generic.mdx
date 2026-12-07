@@ -73,6 +73,22 @@ GENERIC_OPEN_AI_MODEL_MAX_TOKEN_KEY="max_completion_tokens"
 This only renames the request field; the value still comes from **Max Tokens**.
 Leave it unset when your provider accepts `max_tokens`.
 
+## Example configuration: Inference.net
+
+To connect AnythingLLM to [Inference.net](https://inference.net/) via the
+**Generic OpenAI** provider:
+
+| Field                | Value                                                               |
+| -------------------- | ------------------------------------------------------------------- |
+| Base URL             | `https://api.inference.net/v1`                                      |
+| API Key              | Your Inference.net API key                                          |
+| Chat Model Name      | `deepseek-v4.1-flash-1017` (or any ID from the [model catalog](https://inference.net/models/)) |
+| Token context window | `131072` (match the selected model's context length)                |
+| Max Tokens           | `4096`                                                              |
+
+Inference.net accepts the standard `max_tokens` field, so
+`GENERIC_OPEN_AI_MODEL_MAX_TOKEN_KEY` can stay unset.
+
 ## Checking a new connection
 
 - Set **Base URL** to the provider's API root, for example
