@@ -1,0 +1,114 @@
+---
+title: "Custom Roles"
+description: "Create your own user roles in AnythingLLM and decide exactly what each person on your team can do."
+---
+
+import { Callout } from "nextra/components";
+import Image from "next/image";
+
+<Image
+  src="/images/features/custom-roles/header-image.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="AnythingLLM Custom Roles"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+# Custom Roles
+
+<Callout type="info" emoji="️💡">
+  **DOCKER VERSION ONLY!**
+
+    Custom roles are only available in the Docker version of AnythingLLM, with [multi-user mode](/features/security-and-access#multi-user-mode) turned on.
+
+</Callout>
+
+Every team is different. Maybe you want a group of people who can keep a workspace's documents up to date, but nothing else. Maybe you want a team lead who runs their own workspaces, or someone in IT who looks after your models and agent skills without full admin access.
+
+With custom roles, you build the role you need, give it the permissions you choose, and assign it to anyone on your instance.
+
+## How roles work
+
+- Every user has **one role**.
+- AnythingLLM comes with a few **built-in roles**. They cannot be changed or deleted.
+- A **custom role** starts with the basics: its users can chat in the workspaces they are added to. You add whatever else they should be able to do.
+- Only **administrators** can create, edit or delete roles.
+
+## Creating a role
+
+1. Open **Settings**, then **Admin**, then **Roles**.
+2. Click **New role**.
+3. Give the role a name and tick the permissions it should have.
+4. Click **Create role**.
+
+<Image
+  src="/images/features/custom-roles/create-role.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="Creating a custom role"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+Each permission explains what it allows right in the form, so you always know what you are handing out.
+
+Permissions are grouped into two sections:
+
+- **Workspaces and users**: everyday team tasks, like managing workspace documents, managing members or inviting people.
+- **System administration**: instance-wide settings, like AI providers or agent skills, that only administrators have by default. Permissions that are close to full admin access come with a warning.
+
+<Image
+  src="/images/features/custom-roles/create-role-system.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="System administration permissions with warnings"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+<Callout type="info" emoji="️💡">
+  A role that does not have **Access every workspace** only works inside the
+  workspaces its users are members of. That makes it easy to give someone
+  control over their own workspaces without exposing anyone else's.
+</Callout>
+
+## Assigning a role
+
+Pick a role for a user when you create them, or at any time from **Settings > Admin > Users** by clicking **Edit**. The form shows what the selected role can do.
+
+<Image
+  src="/images/features/custom-roles/assign-role.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="Assigning a custom role to a user"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+Changes take effect right away, so there is no need for the user to log out and back in.
+
+### Inviting people with a role
+
+Invites can carry a custom role too. Anyone who signs up with the invite link starts with that role.
+
+<Image
+  src="/images/features/custom-roles/invite-role.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="Creating an invite with a custom role"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+Custom roles also work with the [Developer API](/features/api) and Simple SSO, so you can create users with a custom role from your own systems.
+
+## Editing and deleting roles
+
+Edit a role at any time from the **Roles** page. Everyone with that role gets the new permissions on their next action.
+
+If you delete a role, the users who had it move to the default role automatically, so nobody is left without access.
+
+## Who can give out roles
+
+People who can manage users can only give out roles that have no more permissions than their own, and they can never create or change an administrator. Nobody can use a role to promote themselves.
