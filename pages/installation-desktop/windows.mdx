@@ -214,6 +214,7 @@ Silent mode always installs for the **current user** into `%LOCALAPPDATA%\Progra
 |---------|----------|
 | `AnythingLLMDesktop.exe /S` | Silent install. Skips the ~2GB Meeting Assistant model download. |
 | `AnythingLLMDesktop.exe /S /DOWNLOAD_MODEL=yes` | Silent install **and** downloads the Meeting Assistant transcription model. |
+| `AnythingLLMDesktop.exe /S /STORAGE_DIR=D:\AnythingLLM` | Silent install that keeps the storage folder in `D:\AnythingLLM` instead of `%APPDATA%\anythingllm-desktop\storage`. v1.21.0 and later. |
 
 ```powershell
 # Silent install, no Meeting Assistant model
@@ -221,7 +222,12 @@ Silent mode always installs for the **current user** into `%LOCALAPPDATA%\Progra
 
 # Silent install, including the Meeting Assistant model (~2GB)
 .\AnythingLLMDesktop.exe /S /DOWNLOAD_MODEL=yes
+
+# Silent install with the storage folder on another drive
+.\AnythingLLMDesktop.exe /S /STORAGE_DIR=D:\AnythingLLM
 ```
+
+`/STORAGE_DIR=` only applies to new installations. The folder must be empty or not exist yet, and must be on a local drive. When AnythingLLM is already installed, the installer keeps using the existing storage folder and ignores this flag. See [changing the storage location](./storage.mdx#changing-the-storage-location).
 
 Even in silent mode, the installer still downloads its required runtime dependencies (the built-in LLM engine and its GPU support files, FFmpeg, and the Meeting Assistant speaker/segmentation models) from our CDN, so the machine needs outbound network access during installation. Failures are written to log files in the install directory rather than shown as dialogs — see `lemond_install.log`, `llamacpp_install.log`, `flm_install.log` (only on machines with an AMD XDNA2 NPU), `ffmpeg_install.log`, `meeting_assistant_install.log`, and `meeting_assistant_model_install.log`.
 
@@ -241,7 +247,7 @@ Even in silent mode, the installer still downloads its required runtime dependen
 ```
 
 <Callout type="warning" emoji="️⚠️">
-  `/DELETE_DATA=yes` deletes the entire `%APPDATA%\anythingllm-desktop` folder, including all workspaces, documents, vector databases, chat history, and downloaded models. **This cannot be undone.**
+  `/DELETE_DATA=yes` deletes the entire `%APPDATA%\anythingllm-desktop` folder, including all workspaces, documents, vector databases, chat history, and downloaded models. If you [moved your storage folder](./storage.mdx#changing-the-storage-location), that folder is deleted too. **This cannot be undone.**
 </Callout>
 
 Without `/DELETE_DATA=yes`, your data is left in place, so reinstalling AnythingLLM later will pick up right where you left off.
