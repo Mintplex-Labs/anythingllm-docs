@@ -113,10 +113,19 @@ _this file will be automatically generated in the proper directory if it doesn't
       "headers": {
         "X-API-KEY": "api-key"
       }
+    },
+    "floo": {
+      "type": "streamable",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_FLOO_API_KEY"
+      }
     }
   }
 }
 ```
+
+The `floo` entry above connects to [Floo](https://getfloo.com/docs/guides/mcp), which lets your agent build and run production web apps (hosting, Postgres, auth, scheduled jobs and storage) through MCP. Replace `YOUR_FLOO_API_KEY` with your Floo API key.
 
 ## Supported Transport Types
 
