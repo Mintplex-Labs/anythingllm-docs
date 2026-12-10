@@ -1,0 +1,164 @@
+---
+title: "v1.21.0"
+description: "AnythingLLM Desktop v.1.21.0 Changelog"
+---
+
+import Image from "next/image";
+import { Callout } from "nextra/components";
+
+## Notable Changes
+
+### Removed in this release
+
+<Callout type="warning" emoji="⚠️">
+  **The legacy built-in Ollama engine has been removed.** It has shown a deprecation notice for several versions. If you still use it, AnythingLLM will ask you to either move to the new built-in engine, which downloads a recommended model for your computer, or pick another provider. Workspaces that were set to use the old engine now use your default provider.
+</Callout>
+
+- **macOS 13.3 or later is now required.** See [macOS installation](/installation-desktop/macos).
+- **Chroma Cloud** has been removed as a vector database. If you used it, AnythingLLM now uses the built-in LanceDB, and you will need to re-embed your documents. A self-hosted Chroma server is still supported.
+- **Windows on ARM: the NPU embedder has been removed.** If you used it, you are moved to the built-in AnythingLLM embedder automatically. It runs the same model, so your existing documents do not need to be re-embedded.
+
+### Choose where your data is stored
+
+<Image
+  src="/images/guides/storage-location-settings.png"
+  height={1099}
+  width={1990}
+  quality={100}
+  alt="Storage Location setting in AnythingLLM General Settings"
+  style={{ borderRadius: "10px", padding: "10px" }}
+/>
+
+You can now choose where AnythingLLM keeps your data: your workspaces, chats, documents, vectors and downloaded models. Move it to a second drive with more free space, or any other folder on a local drive. See [Changing the storage location](/installation-desktop/storage#changing-the-storage-location).
+
+- **From the app:** move your storage folder from **Settings → Admin → General Settings**. This works the same on Windows, macOS and Linux, and AnythingLLM moves your existing data for you.
+- **When installing on Windows:** new installs ask where to put the storage folder. Silent installs can set it with the new `/STORAGE_DIR=` flag.
+- **On Linux:** the installer script can install to a custom storage folder.
+
+If your storage folder is on a drive that isn't plugged in, AnythingLLM will let you know when it starts, so you can connect it and try again.
+
+### Faster Windows installs and updates
+
+{/* TODO screenshot: Windows installer window */}
+
+Installing and updating AnythingLLM on Windows is now up to 45% faster. We've also cut the installer size for both x64 and ARM64, so downloads are smaller too: the x64 installer is about 25% smaller than in 1.20.0.
+
+### Faster and lighter under the hood
+
+This release brings massive performance improvements across the whole app.
+
+- **Upgraded database:** AnythingLLM's database has been upgraded and no longer needs a separate engine to download or run. Frequently used data is now indexed, and data is saved in bulk instead of one row at a time, so the app starts faster and stays responsive.
+- **Upgraded llama.cpp:** the built-in engine runs on a newer llama.cpp build, with performance improvements across a wide range of hardware.
+- **Electron 43:** AnythingLLM Desktop now runs on Electron 43 (from Electron 31), with the security, stability and speed improvements that come with it.
+- **Faster vector database:** LanceDB tables are now compacted in the background, and removing many documents from a workspace happens in one batch.
+
+### Desktop assistant improvements
+
+- **Every provider:** the assistant's workspace settings now list every LLM provider. Picking one that is not set up yet asks for its credentials right there.
+- **Model discovery:** Generic OpenAI and AWS Bedrock models are now listed in the assistant's model picker, instead of you having to type a model name.
+- **Smoother opening:** the assistant now opens only once it is ready, so threads no longer flash on open.
+- **Read aloud:** reading a reply aloud now streams the audio, so it starts almost right away, and now works with Kokoro.
+
+## Improvements
+
+- [x] Onboarding now recommends Qwen3.5 models for the built-in engine, with a default sized to your computer. When your GPU can hold the whole model, the faster MTP version is recommended and shows a ⚡ badge
+- [x] A model you download from onboarding or the LLM settings is now selected automatically when the download finishes, even if you leave the page while it downloads
+- [x] [Developer API keys](/features/api) can now be limited to specific scopes, such as Chat, Documents, MCP servers, Meeting Assistant or Transcription, and to specific workspaces. Existing keys keep full access
+- [x] Model Router rules can now use **OR** conditions
+- [x] Deleting a Model Router now shows which workspaces use it
+- [x] OpenAI text-to-speech now streams audio through the OpenAI Realtime API, and read-aloud audio is now saved, so replaying a message does not generate it again
+- [x] OpenAI transcription now defaults to `gpt-transcribe`
+- [x] Changing the embedder's output dimensions now warns you and resets the affected vector stores, so searches no longer fail on mismatched vectors
+- [x] Text uploads saved in Korean, Japanese, Chinese and other legacy encodings are now read correctly, also when re-syncing watched files
+- [x] Confluence pages are now imported as the text a reader sees, including links, tables, macros and tasks
+- [x] The bulk link scraper now follows redirects when crawling a site
+- [x] Agent chats now use the workspace's chat history setting
+- [x] Single line breaks in chat replies are now shown as line breaks
+- [x] Leaving workspace settings now returns you to the last thread you had open
+- [x] MCP servers whose connection closes unexpectedly now recover on their own
+- [x] The filesystem agent can now work inside a whole drive or share, like `D:\`, a network share or `/`
+- [x] The filesystem agent now tells you when search results were cut short, and refuses to move a file onto one that already exists
+- [x] Anthropic agents now stream their responses, so long agent runs with many tools no longer fail
+- [x] Created Excel files keep codes with leading zeros, negative percentages, signed and currency amounts as the right type
+- [x] Agent-created Word documents now support more Markdown formatting
+- [x] Tokens per second now counts reasoning tokens, and uses LM Studio's reported usage
+- [x] LM Studio now works with any server address for both the LLM and embedder
+- [x] Cohere search queries now use the `search_query` input type for better results
+- [x] OpenAI fine-tuned models now use their base model's context window
+- [x] OpenAI GPT-6 models no longer send a temperature
+- [x] Gemini now falls back to `gemini-3.1-flash-lite`
+- [x] PGVector now accepts `postgres://` connection strings
+- [x] The OpenAI-compatible API can now return embeddings as base64
+- [x] Developer API document attachments now keep their text
+- [x] The built-in engine now starts on Windows when your user folder has non-ASCII characters in its name, like `C:\Users\Hayböck`
+- [x] The server and collector ports can now be set with `ANYTHING_LLM_DESKTOP_SERVER_PORT` and `ANYTHING_LLM_DESKTOP_COLLECTOR_PORT`
+- [x] The Linux installer now checks the downloaded AppImage against its published checksum
+- [x] A short, occasional survey now asks how you like AnythingLLM. You can dismiss it at any time
+- [x] Urdu language support
+- [x] Translation fixes for Turkish and Japanese
+
+## Bug Fixes
+
+- [x] Fixed every update on Windows on ARM asking for administrator permission (UAC) to reinstall the Visual C++ Redistributable
+- [x] Fixed the chat sometimes showing the previous workspace when switching workspaces quickly
+- [x] Fixed removing a document from one workspace being logged and cleaned up for other workspaces that use the same document
+- [x] Fixed removing a document not removing every copy of it from the workspace
+- [x] Fixed same-name uploads not being searchable when one of them is pinned
+- [x] Fixed scanned PDFs under 32 KB not being read with OCR
+- [x] Fixed the document processor stopping when OCR language data could not be downloaded
+- [x] Fixed large PDFs using too much memory during OCR
+- [x] Fixed relative links in imported pages being wrong after a redirect
+- [x] Fixed website imports dropping sibling `<article>` sections
+- [x] Fixed YouTube links with an uppercase address not being accepted, and losing their metadata
+- [x] Fixed EPUB uploads losing heading case
+- [x] Fixed Word uploads losing manual line breaks
+- [x] Fixed HTML-only emails in mbox files losing heading case
+- [x] Fixed Confluence noformat blocks losing their text
+- [x] Fixed PDFs using the Creator field instead of the Author field as the document author
+- [x] Fixed raw-text document titles losing the text after a dot
+- [x] Fixed Paperless-ngx documents with no original file name not being imported
+- [x] Fixed GitLab issue labels keeping some underscores
+- [x] Fixed GitHub single file imports failing with an error instead of being skipped
+- [x] Fixed exported chat CSVs showing garbled characters in Excel
+- [x] Fixed Word exports dropping quoted paragraphs
+- [x] Fixed reading aloud skipping text written between `<` and `>`
+- [x] Fixed system prompt variables written inside other braces not being filled in
+- [x] Fixed the "Open previous thread" option in the assistant deleting a thread when the assistant was closed too quickly
+- [x] Fixed the assistant's read aloud button not working with OpenAI, Generic OpenAI and ElevenLabs
+- [x] Fixed the Manage Workspace window overlapping the title bar
+- [x] Fixed the document uploader opening two file pickers on Windows
+- [x] Fixed the Meeting Assistant loading screens showing light colors in dark mode
+- [x] Fixed not being able to move your storage folder after a meeting recording or upload, until the app restarted
+- [x] Fixed Ollama replaying saved reasoning, and agent tool requests going over its context window (`num_ctx`)
+- [x] Fixed Ollama prompt-based agent replies repeating the last word
+- [x] Fixed Bedrock Anthropic replies only showing the first block of text
+- [x] Fixed Gemini agent errors crashing instead of showing the error
+- [x] Fixed token usage missing from some streamed chats
+- [x] Fixed earlier OpenAI messages with attachments being sent incorrectly
+- [x] Fixed Generic OpenAI and four other embedders not always receiving embeddings as numbers
+- [x] Fixed LanceDB reranking fetching fewer results than requested
+- [x] Fixed citations leaving out other passages from the same document
+- [x] Fixed SerpApi Google Jobs citations linking to the wrong page
+- [x] Fixed Weaviate and Milvus/Zilliz vector counts
+- [x] Fixed forked threads losing the original send time of copied chats
+- [x] Fixed a thread with a custom name that has no letters or numbers getting an empty link
+- [x] Fixed custom agent skills not receiving their default input values
+- [x] Fixed agent flow variable paths like `${data.user.name}` being shown as invalid
+- [x] Fixed the Outlook agent not splitting recipients on semicolons
+- [x] Fixed the Live Sync toggle affecting other background jobs
+- [x] Fixed cleanup jobs deleting files that are still in use when the database could not be read
+- [x] Fixed the Enter key that confirms Japanese, Chinese or Korean input submitting a clarifying question answer early
+- [x] Fixed the filesystem read tool leaving Windows line endings in lines read from the start or end of a file
+- [x] Fixed linked file names not keeping the script (such as Cyrillic or CJK) they were written in
+
+## Pinned Download Links
+
+**Revision 1.21.0:**
+| Operating System | Architecture | Download |
+|------------------|--------------|----------|
+| Mac | x64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop.dmg) |
+| Mac | ARM64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop-Silicon.dmg) |
+| Windows  | x64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop.exe) |
+| Windows | ARM64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop-Arm64.exe) |
+| Linux | x64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop.AppImage) |
+| Linux  | ARM64 | [Download](https://cdn.anythingllm.com/legacy/1.21.0/AnythingLLMDesktop-Arm64.AppImage) |
