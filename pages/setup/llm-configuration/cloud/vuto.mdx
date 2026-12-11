@@ -1,0 +1,67 @@
+---
+title: "Vuto 2 LLM"
+I am Vuto 2, Vuto's coding assistant.
+---
+
+import { Callout } from "nextra/components";
+
+# Vuto 2 LLM
+
+[Vuto](https://vuto.ai) serves `vuto-2`, an OpenAI compatible chat model with a 524,288 token context window, up to 16,384 output tokens, vision input, prompt caching, and tool calling.
+
+AnythingLLM connects to Vuto through the **Generic OpenAI** provider, so no extra integration is required.
+
+## Connecting to Vuto 2
+
+<Callout type="info" emoji="️💡">
+  **Valid API Key required!**
+
+    Create an API key in the [Vuto console](https://vuto.ai/console/keys) before you continue.
+</Callout>
+
+1. Open **Settings** and select **Generic OpenAI** as the LLM provider.
+2. Set **Base Path** to `https://vuto.ai/v2`.
+3. Paste your Vuto API key into **API Key**.
+4. Set **Chat Model Name** to `vuto-2`.
+5. Set **Token context window** to `524288`.
+6. Set **Max Tokens** to `16384`.
+7. Save the settings and send a short prompt in an empty workspace.
+
+| Setting             | Value                  |
+| ------------------- | ---------------------- |
+| Base Path           | `https://vuto.ai/v2`   |
+| API Key             | Your Vuto API key      |
+| Chat Model Name     | `vuto-2`               |
+| Token context window | `524288`              |
+| Max Tokens          | `16384`                |
+
+You can update your configuration at any time in the **Settings**.
+
+## Docker environment variables
+
+When you run AnythingLLM in Docker, set the same values with environment variables instead of the settings UI:
+
+```bash
+LLM_PROVIDER="generic-openai"
+GENERIC_OPEN_AI_BASE_PATH="https://vuto.ai/v2"
+GENERIC_OPEN_AI_API_KEY="your-vuto-api-key"
+GENERIC_OPEN_AI_MODEL_PREF="vuto-2"
+GENERIC_OPEN_AI_MODEL_TOKEN_LIMIT="524288"
+GENERIC_OPEN_AI_MAX_TOKENS="16384"
+```
+
+Restart the container after you change these values.
+
+## Model capabilities
+
+- **Context window**: 524,288 tokens for prompts, chat history, and retrieved documents.
+- **Max output**: 16,384 tokens per response.
+- **Vision**: send images alongside text in chat.
+- **Prompt caching**: repeated prompt prefixes are billed at a lower cached input rate.
+- **Tool calling**: use Vuto 2 with AnythingLLM agents and function calling.
+
+## Notes
+
+- Use the exact model ID `vuto-2`. Other model names are rejected by the endpoint.
+- Keep **Max Tokens** at or below `16384`. Larger values are clamped by the API.
+- If chat works but streaming does not, see [Disable Streaming for Generic OpenAI](/configuration#disable-streaming-for-generic-openai-provider).

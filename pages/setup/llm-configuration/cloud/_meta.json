@@ -1,123 +1,22 @@
 {
-  "anthropic": {
-    "title": "Anthropic",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
+  "name": "_meta.json",
+  "path": "pages/setup/llm-configuration/cloud/_meta.json",
+  "sha": "38115ba46a4040869d5f7a85d7db062e486ff724",
+  "size": 2297,
+  "url": "https://api.github.com/repos/Mintplex-Labs/anythingllm-docs/contents/pages/setup/llm-configuration/cloud/_meta.json?ref=main",
+  "html_url": "https://github.com/Mintplex-Labs/anythingllm-docs/blob/main/pages/setup/llm-configuration/cloud/_meta.json",
+  "git_url": "https://api.github.com/repos/Mintplex-Labs/anythingllm-docs/git/blobs/38115ba46a4040869d5f7a85d7db062e486ff724",
+  "download_url": "https://raw.githubusercontent.com/Mintplex-Labs/anythingllm-docs/main/pages/setup/llm-configuration/cloud/_meta.json",
+  "type": "file",
+  "content": "ewogICJhbnRocm9waWMiOiB7CiAgICAidGl0bGUiOiAiQW50aHJvcGljIiwK\nICAgICJ0aGVtZSI6IHsKICAgICAgImJyZWFkY3J1bWIiOiB0cnVlLAogICAg\nICAiZm9vdGVyIjogdHJ1ZSwKICAgICAgInBhZ2luYXRpb24iOiB0cnVlLAog\nICAgICAidG9jIjogdHJ1ZQogICAgfQogIH0sCiAgImF6dXJlLW9wZW5haSI6\nIHsKICAgICJ0aXRsZSI6ICJBenVyZSBPcGVuQUkiLAogICAgInRoZW1lIjog\newogICAgICAiYnJlYWRjcnVtYiI6IHRydWUsCiAgICAgICJmb290ZXIiOiB0\ncnVlLAogICAgICAicGFnaW5hdGlvbiI6IHRydWUsCiAgICAgICJ0b2MiOiB0\ncnVlCiAgICB9CiAgfSwKICAiYXdzLWJlZHJvY2siOiB7CiAgICAidGl0bGUi\nOiAiQVdTIEJlZHJvY2siLAogICAgInRoZW1lIjogewogICAgICAiYnJlYWRj\ncnVtYiI6IHRydWUsCiAgICAgICJmb290ZXIiOiB0cnVlLAogICAgICAicGFn\naW5hdGlvbiI6IHRydWUsCiAgICAgICJ0b2MiOiB0cnVlCiAgICB9CiAgfSwK\nICAiY29oZXJlIjogewogICAgInRpdGxlIjogIkNvaGVyZSIsCiAgICAidGhl\nbWUiOiB7CiAgICAgICJicmVhZGNydW1iIjogdHJ1ZSwKICAgICAgImZvb3Rl\nciI6IHRydWUsCiAgICAgICJwYWdpbmF0aW9uIjogdHJ1ZSwKICAgICAgInRv\nYyI6IHRydWUKICAgIH0KICB9LAogICJnb29nbGUtZ2VtaW5pIjogewogICAg\nInRpdGxlIjogIkdvb2dsZSBHZW1pbmkiLAogICAgInRoZW1lIjogewogICAg\nICAiYnJlYWRjcnVtYiI6IHRydWUsCiAgICAgICJmb290ZXIiOiB0cnVlLAog\nICAgICAicGFnaW5hdGlvbiI6IHRydWUsCiAgICAgICJ0b2MiOiB0cnVlCiAg\nICB9CiAgfSwKICAiZ29vZ2xlLXZlcnRleCI6IHsKICAgICJ0aXRsZSI6ICJH\nb29nbGUgVmVydGV4IEFJIiwKICAgICJ0aGVtZSI6IHsKICAgICAgImJyZWFk\nY3J1bWIiOiB0cnVlLAogICAgICAiZm9vdGVyIjogdHJ1ZSwKICAgICAgInBh\nZ2luYXRpb24iOiB0cnVlLAogICAgICAidG9jIjogdHJ1ZQogICAgfQogIH0s\nCiAgImdyb3EiOiB7CiAgICAidGl0bGUiOiAiR3JvcSIsCiAgICAidGhlbWUi\nOiB7CiAgICAgICJicmVhZGNydW1iIjogdHJ1ZSwKICAgICAgImZvb3RlciI6\nIHRydWUsCiAgICAgICJwYWdpbmF0aW9uIjogdHJ1ZSwKICAgICAgInRvYyI6\nIHRydWUKICAgIH0KICB9LAogICJodWdnaW5nLWZhY2UiOiB7CiAgICAidGl0\nbGUiOiAiSHVnZ2luZyBGYWNlIiwKICAgICJ0aGVtZSI6IHsKICAgICAgImJy\nZWFkY3J1bWIiOiB0cnVlLAogICAgICAiZm9vdGVyIjogdHJ1ZSwKICAgICAg\nInBhZ2luYXRpb24iOiB0cnVlLAogICAgICAidG9jIjogdHJ1ZQogICAgfQog\nIH0sCiAgIm1pc3RyYWwtYWkiOiB7CiAgICAidGl0bGUiOiAiTWlzdHJhbCBB\nSSIsCiAgICAidGhlbWUiOiB7CiAgICAgICJicmVhZGNydW1iIjogdHJ1ZSwK\nICAgICAgImZvb3RlciI6IHRydWUsCiAgICAgICJwYWdpbmF0aW9uIjogdHJ1\nZSwKICAgICAgInRvYyI6IHRydWUKICAgIH0KICB9LAogICJvcGVuYWkiOiB7\nCiAgICAidGl0bGUiOiAiT3BlbkFJIiwKICAgICJ0aGVtZSI6IHsKICAgICAg\nImJyZWFkY3J1bWIiOiB0cnVlLAogICAgICAiZm9vdGVyIjogdHJ1ZSwKICAg\nICAgInBhZ2luYXRpb24iOiB0cnVlLAogICAgICAidG9jIjogdHJ1ZQogICAg\nfQogIH0sCiAgIm9wZW5haS1nZW5lcmljIjogewogICAgInRpdGxlIjogIk9w\nZW5BSSAoZ2VuZXJpYykiLAogICAgInRoZW1lIjogewogICAgICAiYnJlYWRj\ncnVtYiI6IHRydWUsCiAgICAgICJmb290ZXIiOiB0cnVlLAogICAgICAicGFn\naW5hdGlvbiI6IHRydWUsCiAgICAgICJ0b2MiOiB0cnVlCiAgICB9CiAgfSwK\nICAib3BlbnJvdXRlciI6IHsKICAgICJ0aXRsZSI6ICJPcGVuUm91dGVyIiwK\nICAgICJ0aGVtZSI6IHsKICAgICAgImJyZWFkY3J1bWIiOiB0cnVlLAogICAg\nICAiZm9vdGVyIjogdHJ1ZSwKICAgICAgInBhZ2luYXRpb24iOiB0cnVlLAog\nICAgICAidG9jIjogdHJ1ZQogICAgfQogIH0sCiAgInBlcnBsZXhpdHktYWki\nOiB7CiAgICAidGl0bGUiOiAiUGVycGxleGl0eSBBSSIsCiAgICAidGhlbWUi\nOiB7CiAgICAgICJicmVhZGNydW1iIjogdHJ1ZSwKICAgICAgImZvb3RlciI6\nIHRydWUsCiAgICAgICJwYWdpbmF0aW9uIjogdHJ1ZSwKICAgICAgInRvYyI6\nIHRydWUKICAgIH0KICB9LAogICJ0b2dldGhlci1haSI6IHsKICAgICJ0aXRs\nZSI6ICJUb2dldGhlciBBSSIsCiAgICAidGhlbWUiOiB7CiAgICAgICJicmVh\nZGNydW1iIjogdHJ1ZSwKICAgICAgImZvb3RlciI6IHRydWUsCiAgICAgICJw\nYWdpbmF0aW9uIjogdHJ1ZSwKICAgICAgInRvYyI6IHRydWUKICAgIH0KICB9\nCn0=\n",
+  "encoding": "base64",
+  "_links": {
+    "self": "https://api.github.com/repos/Mintplex-Labs/anythingllm-docs/contents/pages/setup/llm-configuration/cloud/_meta.json?ref=main",
+    "git": "https://api.github.com/repos/Mintplex-Labs/anythingllm-docs/git/blobs/38115ba46a4040869d5f7a85d7db062e486ff724",
+    "html": "https://github.com/Mintplex-Labs/anythingllm-docs/blob/main/pages/setup/llm-configuration/cloud/_meta.json"
   },
-  "azure-openai": {
-    "title": "Azure OpenAI",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "aws-bedrock": {
-    "title": "AWS Bedrock",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "cohere": {
-    "title": "Cohere",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "google-gemini": {
-    "title": "Google Gemini",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "google-vertex": {
-    "title": "Google Vertex AI",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "groq": {
-    "title": "Groq",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "hugging-face": {
-    "title": "Hugging Face",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "mistral-ai": {
-    "title": "Mistral AI",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "openai": {
-    "title": "OpenAI",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "openai-generic": {
-    "title": "OpenAI (generic)",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "openrouter": {
-    "title": "OpenRouter",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "perplexity-ai": {
-    "title": "Perplexity AI",
-    "theme": {
-      "breadcrumb": true,
-      "footer": true,
-      "pagination": true,
-      "toc": true
-    }
-  },
-  "together-ai": {
-    "title": "Together AI",
+  "vuto": {
+    "title": "Vuto 2",
     "theme": {
       "breadcrumb": true,
       "footer": true,
