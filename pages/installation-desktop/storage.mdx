@@ -3,12 +3,17 @@ title: "General Desktop Information"
 description: "General Desktop Information"
 ---
 
+import { Callout } from "nextra/components";
+import Image from "next/image";
+
 # General information
 
 ## Where is my data located?
 
-All data pertaining to AnythingLLM Desktop will be in the following locations. Please replace `<usr>` with your
+By default, all data pertaining to AnythingLLM Desktop will be in the following locations. Please replace `<usr>` with your
 device username. You can also click the version number in the top right corner of the app and press **Open storage** to open this folder directly.
+
+If you [moved your storage folder](#changing-the-storage-location), your data is in the folder you chose instead. The folder in use is always shown in **Settings > Admin > General Settings** under **Storage Location**.
 
 On Mac:
 `/Users/<usr>/Library/Application\ Support/anythingllm-desktop/storage`
@@ -29,3 +34,61 @@ On Windows:
 - `plugins`: This is the folder where your custom agent skills are stored.
 - `direct-uploads`: This is the folder where files drag-and-dropped into the AnythingLLM Desktop chat window are stored. This is for full-text insertion of files into the chat window.
 - `logs`: This is the folder where the AnythingLLM Desktop logs are stored.
+
+## Changing the storage location
+
+<Callout type="info" emoji="️💡">
+  Available in AnythingLLM Desktop **v1.21.0** and later.
+</Callout>
+
+The storage folder holds everything AnythingLLM keeps on your computer, including downloaded models, which can take many gigabytes. You can keep it on any local drive, such as a second drive with more free space.
+
+The storage folder always moves as a whole. You cannot split out parts of it (for example only the models).
+
+### When installing on Windows
+
+On a **new** installation, the Windows installer shows a **Choose Storage Location** step right after you pick where to install the app. Keep the default folder or choose another one.
+
+- The folder must be empty, or a new folder that does not exist yet.
+- It must be on a local drive. Network locations (such as `\\server\share`) are not supported.
+- It cannot be inside the folder AnythingLLM is installed in.
+
+This step is skipped when you update or reinstall AnythingLLM. The installer keeps using the folder you already have, so updates never move or replace your data. To change the folder on an existing installation, use the setting below.
+
+For unattended installs, see the `/STORAGE_DIR=` flag in [silent installation](./windows.mdx#silent--headless-installation).
+
+### From the app (Windows, macOS, and Linux)
+
+You can move your storage folder at any time from the app. This works the same way on Windows, macOS, and Linux.
+
+<Image
+  src="/images/guides/storage-location-settings.png"
+  height={700}
+  width={1300}
+  quality={100}
+  alt="Storage Location setting in AnythingLLM Desktop"
+/>
+
+1. Open **Settings > Admin > General Settings**. The **Storage Location** section shows the folder AnythingLLM uses now.
+2. Click **Move to another folder** and choose an **empty** folder. You can create a new folder from the folder picker.
+3. Confirm the move. AnythingLLM stops any running chats, downloads, and models, then copies your data to the new folder.
+4. Keep AnythingLLM open until the copy is done. When it finishes, AnythingLLM restarts using the new folder.
+
+After the restart, AnythingLLM deletes the old folder for you.
+
+<Callout type="warning" emoji="️⚠️">
+  Do not close AnythingLLM or turn off your computer while storage is being
+  moved. If you have large models, the copy can take a while.
+</Callout>
+
+If the move fails (for example the drive runs out of space), nothing is changed: your data stays in the original folder and AnythingLLM keeps using it after you restart the app.
+
+You cannot move storage while the Meeting Assistant is recording. Stop the recording first.
+
+### If AnythingLLM cannot find your storage folder
+
+If your storage folder is on a drive that is not connected (such as an unplugged external drive), AnythingLLM shows a message when it starts instead of opening with no data. You can:
+
+- **Try again** after connecting the drive.
+- **Start fresh in the default location.** AnythingLLM starts with no data in the default folder. Your existing data stays where it is, but AnythingLLM no longer uses it.
+- **Quit.**

@@ -20,6 +20,8 @@ Open your `Finder` and navigate to the `Applications` folder. Then, drag the Any
 
 To remove all AnythingLLM desktop data from your system, please also delete the `/Users/<usr>/Library/Application Support/anythingllm-desktop` folder. This folder is where your database, documents, and vector cache are located.
 
+If you [moved your storage folder](./storage.mdx#changing-the-storage-location), also delete that folder. You can see where it is in **Settings > Admin > General Settings** before uninstalling.
+
 ## Uninstalling on macOS using Homebrew
 
 Run this command and the application will be uninstalled:
@@ -44,6 +46,8 @@ To completely remove all application data, including your local database, docume
 
 You can delete the entire directory or just the storage folder to reset your current install.
 
+If you [moved your storage folder](./storage.mdx#changing-the-storage-location), also delete that folder. You can see where it is in **Settings > Admin > General Settings** before uninstalling.
+
 ---
 
 ## Uninstalling on Windows
@@ -53,3 +57,5 @@ Utilize the uninstallation `executable` located in `/Users/{user}/AppData/Local/
 To completely remove all application data from your system, including your local database, documents, and vector cache, delete the folder located at `/Users/{user}/AppData/Roaming/anythingllm-desktop/storage`.
 
 You have the option to delete either the entire `/Users/{user}/AppData/Roaming/anythingllm-desktop` folder or just the storage folder to reset your installation
+
+If you [moved your storage folder](./storage.mdx#changing-the-storage-location), the uninstaller deletes it too when you choose to remove all data.
