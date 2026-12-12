@@ -98,19 +98,43 @@ _your first boot may take a minute or two to complete on some systems, but subse
   alt="AnythingLLM Windows Installation Error"
 />
 
-If you are trying to install AnythingLLM and you are getting an error that says "AnythingLLM cannot be closed" during installation the following steps will solve your issue.
+The installer shows this same message for two different problems. **Look at the status line above the progress bar** when the error appears to see which one you have.
 
-1. **You previously installed AnythingLLM and it is still running in the background.**
+#### The status line says "Preparing to install..."
 
- - Since v1.11.0, AnythingLLM minimizes to the system tray when closed. Check your system tray for the AnythingLLM icon and click on it. "Quit AnythingLLM" to close it.
- - You can then click on "Retry" and the installation will continue.
+AnythingLLM is still running and the installer could not close it.
 
-2. **You previously installed AnythingLLM for all users instead of just the current user.**
+- Since v1.11.0, AnythingLLM minimizes to the system tray when closed. Check your system tray for the AnythingLLM icon, right-click it and choose "Quit AnythingLLM".
+- If you started AnythingLLM as administrator, the installer cannot close it for you. Quit it yourself, or end `AnythingLLM.exe` in Task Manager.
+- Click "Retry" and the installation will continue.
+
+#### The status line says "Updating AnythingLLM (your data is kept)..."
+
+AnythingLLM is **not** running, whatever the message says. The installer failed to remove the files of the version you already have installed, so closing apps or restarting your PC will not fix it. This usually happens when another program (often an antivirus or backup tool) is holding one of those files.
+
+To fix it, remove the old application files yourself and run the installer again:
+
+1. Close the installer.
+2. Open File Explorer and paste `%LOCALAPPDATA%\Programs` into the address bar.
+3. Delete the `AnythingLLM` folder. If you installed AnythingLLM somewhere else, delete that folder instead (right-click the AnythingLLM Desktop icon and click "Open File Location" to find it).
+4. Run the installer again.
+
+<Callout type="info" emoji="️💡">
+  This folder only contains the application. Your workspaces, documents, models and settings are stored in a separate folder (`%APPDATA%\anythingllm-desktop` unless you picked another storage location) and are not affected. Do not delete that one.
+</Callout>
+
+If Windows refuses to delete the folder, the dialog will name the file and the program that has it open. Close that program (or pause your antivirus while you install) and try again. If you get stuck, [open an issue](https://github.com/Mintplex-Labs/anything-llm/issues) and include the file and program Windows named - it helps us fix this for good.
+
+#### You previously installed AnythingLLM for all users instead of just the current user
 
  - Prior to v1.11.0, AnythingLLM was allowed to be installed for all users. This is no longer the case - this can cause issues during installation since you must run the installer as administrator to uninstall programs from your primary drive.
  - To fix this, you must uninstall AnythingLLM for all users and then reinstall for the current user only. Right- Click on the AnythingLLM Desktop icon and click "Open File Location" to open the installation folder.
  - Click on the "Uninstall AnythingLLM.exe" file and run it. You may or may not have to run it as administrator.
  - After uninstalling, you can then reinstall for the current user only.
+
+#### You do not see a status line
+
+Older installers do not show one. Work through the three fixes above in order.
 
 **Performing the above steps WILL NOT remove your data or settings. You can do this safely without losing any of your data.**
 
