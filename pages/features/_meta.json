@@ -81,7 +81,7 @@
     }
   },
   "chat-compaction": {
-    "title": "Long Chats & Compaction",
+    "title": "Context Management & Compaction",
     "theme": {
       "breadcrumb": true,
       "footer": true,

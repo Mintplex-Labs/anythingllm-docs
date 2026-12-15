@@ -1,11 +1,11 @@
 ---
-title: "Long Chats & Compaction"
+title: "Context Management & Compaction"
 description: "How AnythingLLM keeps a chat going after it outgrows the model's context window, and how to control it per workspace."
 ---
 
 import { Callout } from "nextra/components";
 
-# Long Chats & Compaction
+# Context Management & Compaction
 
 Every model has a context window: the most text it can read at once. A long chat eventually no longer fits in it. AnythingLLM handles this for you, so you can keep chatting in the same thread no matter how small the model's context window is.
 
@@ -47,7 +47,7 @@ A manual compaction summarizes the whole chat up to that point.
 
 ## Choosing what happens to long chats
 
-Each workspace has a **Long Chats** setting. Open the workspace settings with the gear icon and go to the **Chat Settings** tab.
+Each workspace has a **Context Management** setting. Open the workspace settings with the gear icon and go to the **Chat Settings** tab.
 
 | Option | What it does |
 | --- | --- |
