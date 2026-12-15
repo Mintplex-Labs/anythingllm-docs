@@ -20,14 +20,13 @@ There are two kinds of memories:
   has their own separate memories. No one else can see yours.
 </Callout>
 
-## Enabling Personalization
+## Opening your memories
 
-Memories are **off by default**. An admin (or the single user on a non multi-user instance) has to turn the feature on before any memories are created or used.
+Memories are always available, so there is nothing to turn on. To see yours:
 
 1. Open any workspace and start a chat.
 2. Click the **settings** icon in the top right of the chat window.
 3. Choose **Memories** from the menu to open the Memories sidebar.
-4. Toggle **Enable Personalization** on.
 
 <Image
   src="/images/features/memories/chat-settings-menu.png"
@@ -38,7 +37,7 @@ Memories are **off by default**. An admin (or the single user on a non multi-use
   style={{ borderRadius: 20, marginBottom: 10 }}
 />
 
-Once it's on, the Memories sidebar will show the workspace and global tabs. In multi-user mode, non-admin users can still open the sidebar and manage their own memories, but only an admin can turn the feature on or off.
+AnythingLLM does not create memories on its own unless [automatic memories](#automatic-memories) are turned on, which they are not by default. Until then, the only memories are the ones you add yourself or [ask an agent to save](#asking-an-agent-to-remember-something).
 
 ## Managing memories manually
 
@@ -49,7 +48,7 @@ From the Memories sidebar you can add, edit, delete, and move memories between s
   height={1080}
   width={1920}
   quality={100}
-  alt="Memories sidebar showing the Personalization toggle, workspace and global tabs, and memory cards"
+  alt="Memories sidebar showing the Automatic Memories toggle, workspace and global tabs, and memory cards"
   style={{ borderRadius: 20, marginBottom: 10 }}
 />
 
@@ -61,13 +60,19 @@ From the Memories sidebar you can add, edit, delete, and move memories between s
 
 Each tab shows how many memories you have versus the limit (like `3/20` for workspace or `1/5` for global). If the destination is already full, adding or moving a memory will fail. Delete or move another memory out of that scope to make room.
 
-## Automatic memory extraction
+## Asking an agent to remember something
+
+You can ask an agent to save a memory for you while you chat, for example `@agent remember that the EU launch moved to December 10`. It is saved as a workspace memory and shows up in the Memories sidebar like any other.
+
+Agents can also search your memories to help answer a question. Both are part of the [Context Search](/agent/usage/context-search) skill, where they can be turned off.
+
+## Automatic memories
 
 AnythingLLM can build memories for you automatically by reviewing your recent chats and extracting useful facts — your name, what you're working on, your preferences, and so on.
 
-Automatic extraction is a separate toggle from Personalization itself. You can keep Personalization **on** (so manually created memories are still injected into chats) while turning automatic extraction **off** if you prefer to manage memories entirely by hand.
+This is **off by default**. To turn it on, open the Memories sidebar and toggle **Automatic Memories** on. In multi-user mode, only an admin sees this toggle, and it applies to everyone on the instance.
 
-To toggle automatic extraction, open the Memories sidebar and look for the **Automatic Memory Extraction** toggle below the main Personalization toggle. It is on by default when Personalization is enabled.
+Turning it off stops new memories from being created automatically. Memories you already have are kept and still used in your chats.
 
 ### How extraction works
 
@@ -87,7 +92,7 @@ This two-phase approach means the system is conservative about what it saves and
 
 - On a schedule (default: every **3hours**).
 - Only when your workspace has been idle (defined by `MEMORY_IDLE_THRESHOLD_MS` which defaults to **20 minutes**). If you've chatted in a given workspace within the idle threshold, extraction for that workspace is skipped that round so it doesn't process a conversation that's still going. Other users and workspaces aren't affected.
-- Only when both Personalization and Automatic Memory Extraction are turned on. Default is both are enabled if you have Personalization turned on.
+- Only when **Automatic Memories** is turned on.
 - Only when there are at least **5 unprocessed chats** in a workspace — short exchanges are skipped since they are not likely to contain useful information.
 
 You can change the schedule and idle window with the environment variables listed in this document in the instance/installation .env
@@ -98,7 +103,7 @@ Automatic extraction uses the workspace's configured chat model (falling back to
 
 ## How memories are used in chat
 
-When Personalization is on and you send a message, AnythingLLM adds a short `## Things I Remember About You` section to the end of the workspace's system prompt before sending it to the model.
+When you send a message and have memories saved, AnythingLLM adds a short `## Things I Remember About You` section to the end of the workspace's system prompt before sending it to the model.
 
 That section includes:
 
@@ -119,9 +124,16 @@ This happens for regular chats, streamed chats, agent chats, and chats made thro
 
 Memories work the same way in both modes. A few things to know:
 
-- **Single-user mode**: All memories belong to the one local user. Enabling Personalization and managing memories are done by the same person.
-- **Multi-user mode**: Memories are always tied to the user who created them. Only admins can turn Personalization on or off, but every user can view and manage their own memories from the Memories sidebar. No user can see, edit, move, or delete another user's memories.
+- **Single-user mode**: All memories belong to the one local user, who also controls automatic memories.
+- **Multi-user mode**: Memories are always tied to the user who created them. Only admins can turn automatic memories on or off, but every user can view and manage their own memories from the Memories sidebar. No user can see, edit, move, or delete another user's memories.
 - **Switching from single-user to multi-user**: When you turn on multi-user mode on an existing instance, any memories created beforehand are reassigned to the new admin account so nothing is lost.
+
+## Upgrading from an older version
+
+Older versions had an **Enable Personalization** switch that was off by default. That switch has been removed, and memories are now always on:
+
+- **If it was on**, your automatic memories setting stays as it was.
+- **If it was off**, automatic memories are off. Any memories saved before it was turned off will be used in chats again. Delete the ones you don't want from the Memories sidebar.
 
 ## Configuration
 

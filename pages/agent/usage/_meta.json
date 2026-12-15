@@ -8,8 +8,8 @@
       "toc": true
     }
   },
-  "rag-search": {
-    "title": "RAG Search",
+  "context-search": {
+    "title": "Context Search",
     "theme": {
       "breadcrumb": true,
       "footer": true,

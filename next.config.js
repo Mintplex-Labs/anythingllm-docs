@@ -42,6 +42,11 @@ module.exports = withNextra({
         destination: "/setup/vector-database-configuration/overview",
         permanent: true,
       },
+      {
+        source: "/agent/usage/rag-search",
+        destination: "/agent/usage/context-search",
+        permanent: true,
+      },
     ];
   },
 });
