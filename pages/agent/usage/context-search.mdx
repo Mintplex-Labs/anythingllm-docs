@@ -1,0 +1,67 @@
+---
+title: "Context Search"
+description: "Use Context Search to let agents search your embedded documents and memories, and save new memories when you ask"
+---
+
+import { Callout } from "nextra/components";
+import Image from "next/image";
+
+## What is Context Search and how to use it?
+
+Context search lets the agent look up what AnythingLLM already knows before it answers. It searches two places:
+
+- **Embedded documents**: the documents embedded in the current workspace.
+- **Memories**: your global memories and your memories in the current workspace. See [Memories & Personalization](/features/memories).
+
+You can use it by asking the agent something like `@agent can you check what you already know about our Q4 product roadmap?`
+
+<Image
+  src="/images/guides/ai-agents/context-search.png"
+  height={1600}
+  width={2560}
+  quality={100}
+  alt="An agent answering a question about a product roadmap using context search, with its sources listed below"
+/>
+
+Context search returns only the passages that match your question, not whole documents. To have the agent read a full document, use [Summarize Documents](/agent/usage/summarize-documents).
+
+## Saving memories
+
+You can also ask the agent to remember something for future chats. It is saved as a memory in the current workspace.
+
+Example: `@agent remember that the EU launch moved to December 10`
+
+The agent is told to save a memory only when you ask it to. You can view, edit or delete what it saved from the [Memories sidebar](/features/memories#managing-memories-manually).
+
+Each workspace holds up to **20** of your memories. When it is full, the agent tells you that nothing was saved, and you can delete a memory to make room.
+
+## Choosing what the agent can use
+
+Context search is on by default. To change it, open **Agent Skills** in the settings and select **Context search**. You can turn the whole skill off, or turn its three parts on and off separately:
+
+- **Embedded documents**: search the documents embedded in the workspace.
+- **Memories**: search your global and workspace memories.
+- **Save memories**: save a workspace memory when you ask the agent to remember something.
+
+<Image
+  src="/images/guides/ai-agents/context-search-settings.png"
+  height={1092}
+  width={1094}
+  quality={100}
+  style={{ maxWidth: "550px", width: "100%", height: "auto" }}
+  alt="Context search settings with separate toggles for embedded documents, memories, and saving memories"
+/>
+
+<Callout type="info" emoji="💡">
+  Turning off **Memories** here only stops the agent from searching them. Your
+  most relevant memories are still [added to your
+  chats](/features/memories#how-memories-are-used-in-chat).
+</Callout>
+
+Context search is not available in [Scheduled Jobs](/scheduled-jobs/overview), because a job does not run inside a workspace.
+
+## Upgrading from RAG Search
+
+Context search replaces the older skill called **RAG Search**, or **RAG & long-term memory** in the settings. If you had turned that skill off, context search stays off.
+
+The older skill saved what you asked it to remember in a hidden document that you could not view or edit. Context search saves to your memories instead. Anything the older skill saved stays in the workspace's vector database and can still turn up in searches. To remove it, reset the workspace's vector database from the workspace settings, then embed your documents again.
