@@ -1,0 +1,81 @@
+---
+title: "Context Management & Compaction"
+description: "How AnythingLLM keeps a chat going after it outgrows the model's context window, and how to control it per workspace."
+---
+
+import { Callout } from "nextra/components";
+
+# Context Management & Compaction
+
+Every model has a context window: the most text it can read at once. A long chat eventually no longer fits in it. AnythingLLM handles this for you, so you can keep chatting in the same thread no matter how small the model's context window is.
+
+<Callout type="info" emoji="💡">
+  Automatic compaction is available in versions later than v1.21.0. These
+  versions no longer have the **Chat History** limit in workspace settings. See
+  [Chat History limit removed](#chat-history-limit-removed).
+</Callout>
+
+## What happens when a chat gets too long
+
+When a chat fills about 85% of the model's context window, AnythingLLM **compacts** it before answering your next message:
+
+1. The older messages are summarized by the workspace's model.
+2. The most recent messages are kept exactly as they are.
+3. From then on the model is given the summary and the messages after it.
+
+Nothing is deleted. Every message stays visible in the chat. Only what is sent to the model changes.
+
+While this runs you will see **Summarizing chat...** above your message. When it is done, a wavy line labelled **Chat summarized** marks where the chat was compacted. Click it to read the summary the model is using, how many chats it covers and how many tokens it saved.
+
+Compaction works the same way in regular chats and in agent chats. In an agent chat it can also run in the middle of a turn, when the results of tool calls (a web search, for example) fill the context window.
+
+<Callout type="warning" emoji="⚠️">
+  The summary is written by your model, as one or more extra requests on the
+  message that triggers it. That message takes longer, and uses extra tokens on
+  paid providers. Small local models write weaker summaries and may drop
+  details from early in the chat.
+</Callout>
+
+## Compacting a chat yourself
+
+You do not have to wait for the chat to fill up:
+
+- Send `/compact` in the chat, or
+- Open the context window panel from the `+` button of the prompt input and click **Summarize chat to free up space**. The panel also shows how full the context window is and what is using it: the system prompt, tool definitions, chat messages, and files & documents.
+
+A manual compaction summarizes the whole chat up to that point.
+
+## Choosing what happens to long chats
+
+Each workspace has a **Context Management** setting. Open the workspace settings with the gear icon and go to the **Chat Settings** tab.
+
+| Option | What it does |
+| --- | --- |
+| **Summarize older messages (recommended)** | The default. Older messages are replaced by a summary, as described above. |
+| **Drop the oldest messages** | The oldest messages are left out of what the model is given. Nothing is summarized and no extra requests are made. |
+
+Workspaces that existed before this setting use **Summarize older messages**.
+
+Summarizing also keeps chats fast and cheap on providers that cache prompts, and on local models. The start of the prompt stays the same from one message to the next, so the model can reuse its work. Dropping the oldest messages changes the start of the prompt on every message once a chat is long.
+
+## Where chats are not summarized
+
+These always drop their oldest messages when a chat is too long:
+
+- Chats sent through the developer API with a `sessionId`
+- [Embedded chat widgets](/features/chat-widgets)
+- Workspaces set to **Drop the oldest messages**
+
+## Starting over
+
+- `/reset` clears the chat's context, including any summary.
+- Editing or deleting a message that a summary covers removes that summary. The chat is compacted again when it needs to be.
+
+## Chat History limit removed
+
+Earlier versions had a **Chat History** number in workspace settings (default 20) that limited how many previous chats were sent to the model. It has been removed. The whole chat is now used, and compaction keeps it within the context window.
+
+If you use the developer API:
+
+- `openAiHistory` is no longer returned on workspaces, and is ignored when you create or update one.
+- `messageHistoryOverflow` is the new workspace field. It is `"compact"`, `"prune"` or `null`. `null` is the default and behaves as `"compact"`.
