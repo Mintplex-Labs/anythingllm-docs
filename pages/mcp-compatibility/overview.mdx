@@ -138,6 +138,22 @@ In your configuration file, you can use the `type` field to specify the transpor
 
 The optional headers field can be used to send custom HTTP headers with requests to the MCP server.
 
+For keyless public `streamable` endpoints that do not require authentication tokens, omit API-key headers and pass a descriptive `User-Agent`:
+
+```json
+{
+  "mcpServers": {
+    "health-vietnam": {
+      "type": "streamable",
+      "url": "https://healthvietnam.com/mcp",
+      "headers": {
+        "User-Agent": "anythingllm-mcp/1.0"
+      }
+    }
+  }
+}
+```
+
 ## Forwarding user & workspace identity
 
 _This property is **specific to AnythingLLM only** and will have no effect on other tools._
