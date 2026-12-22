@@ -1,0 +1,158 @@
+---
+title: "Retention Policy"
+description: "Automatically remove old chat history and event logs from your AnythingLLM instance after a set amount of time."
+---
+
+import { Callout } from "nextra/components";
+import Image from "next/image";
+
+<Image
+  src="/images/features/retention-policy/header-image.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="AnythingLLM Retention Policy"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+# Retention Policy
+
+<Callout type="info" emoji="️💡">
+  **DOCKER VERSION ONLY!**
+
+    The retention policy is only available in the Docker version of AnythingLLM, with [multi-user mode](/features/security-and-access#multi-user-mode) turned on. It is available in versions later than v1.21.0.
+
+</Callout>
+
+An instance that runs for months or years keeps every chat and every event log by default. A retention policy lets an administrator decide how long that data is kept. Once a day, AnythingLLM removes everything older than the expiry you set.
+
+This keeps your database from growing forever and helps you meet data retention rules such as GDPR.
+
+<Image
+  src="/images/features/retention-policy/retention-policy.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="AnythingLLM Retention Policy settings"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+## Setting a policy
+
+1. Open **Settings**, then **Admin**, then **Retention Policy**.
+2. Turn on **Remove old chats**, **Remove old event logs**, or both.
+3. Set the **Expiry** for each one.
+4. Click **Save changes**.
+
+Only **administrators** can see this page. Nothing is removed until you turn a section on, and a section that is off is skipped.
+
+The expiry is a number and a unit: days, weeks, months or years. The shortest expiry is 1 day. A month counts as 30 days and a year as 365 days.
+
+## Chat history
+
+Chat retention covers every place AnythingLLM stores a chat:
+
+- Workspace chats, in every thread
+- Chats sent through the [Developer API](/features/api)
+- Chats a user already cleared or deleted from their own view
+- [Embed widget](/features/chat-widgets) chats
+
+The **Retention behavior** setting decides what happens to a chat once it is older than the expiry.
+
+### Truncate
+
+Truncate is the default and the recommended choice. It keeps an empty record of the chat and wipes everything a person or the model wrote:
+
+- The prompt and the response
+- Sources, which can hold excerpts of your documents
+- Attachments, generated files and clarifying questions
+- For embed widget chats, the visitor's connection details, such as their IP address
+
+What stays is who sent the chat, the workspace and thread it belongs to, when it was sent, its feedback rating and its usage metrics. Your usage numbers stay accurate, but the conversation is gone.
+
+### Delete
+
+Delete removes the whole chat record, as if it never happened.
+
+If you switch from Truncate to Delete later, the next run also deletes the expired chats that were truncated before.
+
+## Event logs
+
+[Event logs](/features/event-logs) older than the expiry are always deleted. There is no truncate option for them.
+
+## Saving a policy
+
+When you save a policy that will remove data, AnythingLLM asks you to confirm and shows how many chats and event logs the next run would remove.
+
+<Image
+  src="/images/features/retention-policy/confirm.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="Confirmation shown before a retention policy is saved"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+<Callout type="warning" emoji="⚠️">
+  Removal cannot be undone. If you need a copy, export your chats from the
+  [Workspace Chats](/features/chat-logs) page before you save the policy.
+</Callout>
+
+## When the policy runs
+
+- The policy runs once every 24 hours.
+- The first run is 24 hours after AnythingLLM starts. It never runs at startup, so a restart cannot remove data the moment the server comes back up.
+- Every run uses the settings saved at that time. You do not need to restart after changing the policy.
+- When a run removes something, it adds a **retention_policy_enforced** entry to the [Event Logs](/features/event-logs) with the number of chats and event logs it removed.
+
+<Callout type="info" emoji="💡">
+  Because the first run is 24 hours after startup, an instance that restarts
+  more than once a day will not get to run the policy.
+</Callout>
+
+## How truncated chats look
+
+A truncated chat keeps its place in the conversation and shows a notice where its content used to be.
+
+<Image
+  src="/images/features/retention-policy/truncated-chat.png"
+  height={1080}
+  width={1920}
+  quality={100}
+  alt="A thread where the oldest chat was removed by the retention policy"
+  style={{ borderRadius: 20, marginBottom: 10 }}
+/>
+
+| Where                                                  | What you see                                                                                                                      |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Chat window, embed widget and browser extension        | "This prompt was removed due to your admin's retention policy." and "This chat was removed due to your admin's retention policy." |
+| [Workspace Chats](/features/chat-logs) and Embed Chats | The same notices in the prompt and response columns.                                                                              |
+| CSV and JSON exports                                   | The same notices in place of the prompt and the response.                                                                         |
+| JSONL and JSON (Alpaca) exports                        | Truncated chats are left out, since there is nothing left to train on.                                                            |
+| [Developer API](/features/api)                         | Chat history returns both messages with the notice as `content` and `retentionRemoved: true`.                                     |
+
+Truncated chats are never sent to the model as chat history, so the notice text cannot leak into its answers.
+
+## What else is removed
+
+- **Chat summaries.** A summary made by [compaction](/features/chat-compaction) is a short copy of the chats it covers, so it is deleted when any of those chats is truncated or deleted.
+- **Generated files, images and speech audio.** These are cleaned up automatically within a few hours, once no remaining chat refers to them.
+
+## What is not removed
+
+- **Memories.** [Memories](/features/memories) saved from chats are left alone. Each user manages their own.
+- **Documents.** Uploaded and embedded documents are not part of the retention policy.
+
+## Reclaiming disk space
+
+Removing chats and event logs frees space inside the database for new data, but the database file on disk does not get smaller on its own. To give the space back to your system, stop AnythingLLM and run `VACUUM` on the `anythingllm.db` file in your storage folder:
+
+```bash
+sqlite3 /path/to/storage/anythingllm.db "VACUUM;"
+```
+
+<Callout type="warning" emoji="⚠️">
+  `VACUUM` rewrites the whole database file. It needs free disk space about
+  equal to the size of the database and can take a while on a large one. Back up
+  the file first.
+</Callout>
