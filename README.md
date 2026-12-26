@@ -35,6 +35,9 @@
 │   └── index.mdx
 ├── components/
 │   └── icons/
+├── scripts/
+│   ├── compress-images.mjs
+│   └── generate-llms.mjs
 ├── next-env.d.ts
 ├── next.config.js
 ├── package.json
@@ -64,6 +67,18 @@ yarn
 ```sh
 yarn dev
 ```
+
+## `llms.txt` and `llms-full.txt`
+
+`yarn build` runs `scripts/generate-llms.mjs` before `next build` to automatically generate `public/llms.txt` (structured index) and `public/llms-full.txt` (full Markdown documentation) from the MDX files in `pages/`.
+
+To regenerate both files locally without running a full Next.js build:
+
+```sh
+yarn llms
+```
+
+Both generated files are listed in `.gitignore` and kept up to date automatically on every build.
 
 ## Contributing
 

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --port 3333",
     "img": "node scripts/compress-images.mjs",
-    "build": "next build",
+    "llms": "node scripts/generate-llms.mjs",
+    "build": "node scripts/generate-llms.mjs && next build",
     "start": "next start",
     "lint": "yarn prettier --ignore-path .prettierignore --write ./pages"
   },
