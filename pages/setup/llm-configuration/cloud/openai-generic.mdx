@@ -73,6 +73,22 @@ GENERIC_OPEN_AI_MODEL_MAX_TOKEN_KEY="max_completion_tokens"
 This only renames the request field; the value still comes from **Max Tokens**.
 Leave it unset when your provider accepts `max_tokens`.
 
+## Example: OpenRouter-compatible router (Jarbird)
+
+[Jarbird](https://jarbird.com/) is an OpenRouter-compatible router that serves a synchronous `/api/v1/chat/completions` endpoint. This example was added by the `jarbird-router-ops` account, which operates Jarbird. To use it with Generic OpenAI, enter:
+
+| Setting | Value |
+| --- | --- |
+| Base URL | `https://jarbird.com/api/v1` |
+| API Key | Your Jarbird key (`jb_...`) |
+| Chat Model Name | `anthropic/claude-sonnet-5.6` |
+| Token context window | `200000` |
+| Max Tokens | `4096` |
+
+Jarbird applies a `0%` beta markup, capped at OpenRouter list prices. You can also use any synchronous model ID from `GET https://jarbird.com/api/v1/models?limit=1000`. Jarbird accepts the standard `max_tokens` field, so leave `GENERIC_OPEN_AI_MODEL_MAX_TOKEN_KEY` unset.
+
+Ordinary discount relays can observe prompts and document chunks. For sensitive workspaces, see the [Jarbird safety notes](https://jarbird.com/safety/).
+
 ## Checking a new connection
 
 - Set **Base URL** to the provider's API root, for example
