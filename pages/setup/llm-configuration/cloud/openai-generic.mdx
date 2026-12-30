@@ -46,6 +46,21 @@ You can update your configuration at any time in the **Settings**.
   alt="OpenAI (Generic) LLM settings"
 />
 
+## Choosing a model
+
+When you enter or change the **Base URL** or **API Key**, AnythingLLM asks
+the provider for its model list. For a base URL ending in `/v1`, the request
+goes to `/v1/models`. Wait for **Selected Model** to finish loading.
+
+- **Dropdown** — Choose a model that supports chat. Some providers list
+  multiple kinds of models together. For example, on SpicyAPI, choose a
+  full chat ID such as `deepseek/v4.1-flash/chat`. Keep the `/chat` suffix
+  in the model ID.
+- **Text field** — AnythingLLM received no models or could not fetch the
+  list. If the provider supports chat without model discovery, enter its
+  exact model ID. If you expected a list, check the base URL and API key.
+  A text field alone does not confirm that the key works.
+
 ## Context window and output tokens
 
 **Model context window** and **Max Tokens** control different limits:
