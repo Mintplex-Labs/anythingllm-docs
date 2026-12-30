@@ -2,3 +2,5 @@
 node_modules
 .DS_Store
 tmp-compressed-images
+public/llms.txt
+public/llms-full.txt
