@@ -1,0 +1,38 @@
+---
+title: "Using Docs with AI"
+description: "Learn how to use the AnythingLLM documentation as context for your AI assistant."
+---
+
+# Using AnythingLLM Documentation with AI
+
+You can use the AnythingLLM documentation as context for your AI assistant to get accurate answers about setup, configuration, features, and troubleshooting—without needing to scrape HTML pages.
+
+## Available files
+
+We provide two files depending on your needs:
+
+- **[`llms.txt`](https://docs.anythingllm.com/llms.txt)** (`https://docs.anythingllm.com/llms.txt`) — An organized index of all documentation pages with links and short descriptions, ideal when an AI tool discovers and fetches specific pages on demand.
+- **[`llms-full.txt`](https://docs.anythingllm.com/llms-full.txt)** (`https://docs.anythingllm.com/llms-full.txt`) — The complete documentation compiled into a single clean Markdown file, ideal for RAG workspaces, project knowledge bases, and long-context models.
+
+## How to use
+
+Share the relevant file with your AI assistant or add it as a documentation source if your tool supports it.
+
+### In AnythingLLM
+
+You can index the entire AnythingLLM documentation into your own workspace:
+
+1. Open or create a workspace in AnythingLLM and click the **Upload** icon.
+2. Select the **Website / Link** data connector and paste `https://docs.anythingllm.com/llms-full.txt`.
+3. Fetch the file, move it into your workspace, and embed it (or attach it directly in chat).
+
+### In AI coding assistants & chat apps
+
+- **AI IDEs (Cursor, Windsurf, etc.):** Add `https://docs.anythingllm.com/llms.txt` or `https://docs.anythingllm.com/llms-full.txt` as a custom documentation source (for example, `@Docs` in Cursor), or paste the URL directly into chat.
+- **Chat assistants (Claude, ChatGPT, Gemini):** Download `llms-full.txt` and upload it to a conversation or project knowledge base so the assistant has complete documentation context.
+
+### Example prompt
+
+Once you have added the documentation as context, you can ask questions like:
+
+> Using the AnythingLLM documentation, explain how to configure a workspace for chatting with multiple documents.
