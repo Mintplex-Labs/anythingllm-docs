@@ -44,6 +44,15 @@
       "toc": true
     }
   },
+  "docker-hardening": {
+    "title": "Docker Hardening",
+    "theme": {
+      "breadcrumb": true,
+      "footer": true,
+      "pagination": true,
+      "toc": true
+    }
+  },
   "cloud-docker": {
     "title": "Deploy to Cloud VM",
     "theme": {

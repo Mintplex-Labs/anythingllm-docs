@@ -1,0 +1,329 @@
+---
+title: "Docker Hardening"
+description: "Run AnythingLLM without SYS_ADMIN using a custom seccomp profile while keeping Chromium's sandbox enabled for web scraping."
+---
+
+import { Callout } from "nextra/components";
+
+# Docker Hardening with a Custom Seccomp Profile
+
+AnythingLLM uses Chromium under the hood to scrape websites and extract text from web pages. The [standard Docker installation](/installation-docker/local-docker) passes `--cap-add SYS_ADMIN` so Chromium can start its sandbox.
+
+If you prefer not to grant the container that broad capability, you can run AnythingLLM with a custom seccomp profile instead. This approach lets Chromium initialize its sandbox without adding `SYS_ADMIN`.
+
+<Callout type="info">
+  This guide is optional. The standard Docker installation still works out of
+  the box and does not require a custom seccomp profile.
+</Callout>
+
+## Why use a custom seccomp profile?
+
+`SYS_ADMIN` is one of the broadest Linux capabilities available. Granting it opens up a wide range of administrative operations inside the container, including filesystem and namespace actions that AnythingLLM does not need.
+
+Docker uses [seccomp](https://docs.docker.com/engine/security/seccomp/) to filter which system calls processes inside a container are allowed to make. By starting from Docker's default profile and allowing only the specific system calls Chromium needs for sandboxing, you can drop `SYS_ADMIN` altogether. Pairing that with `no-new-privileges` also stops processes from gaining extra privileges through setuid or file-capability executables.
+
+<Callout type="warning">
+  A custom seccomp profile loosens part of Docker's default syscall filter,
+  which increases the available attack surface for those calls. It does not
+  guarantee security on its own—review the profile carefully and test it in your
+  own environment before putting it into production.
+</Callout>
+
+## Requirements
+
+Before you start, make sure:
+
+- Docker is installed and running Linux containers.
+- Your host allows unprivileged user namespaces.
+- You build your profile from a default seccomp profile that matches your Docker Engine version.
+- Your AnythingLLM storage directory is mounted persistently.
+
+If you already have an AnythingLLM instance running, back up your storage folder and `.env` file before changing container flags.
+
+## Building a seccomp profile
+
+### Find your Docker Engine version
+
+Check the Docker Engine version running your containers:
+
+```shell copy
+docker version --format '{{.Server.Version}}'
+```
+
+Start from the default seccomp profile that ships with that Docker Engine release. Docker's default profiles live in the [Moby profiles repository](https://github.com/moby/profiles/tree/main/seccomp).
+
+To find the exact profile tag for your Engine, check the `github.com/moby/profiles/seccomp` dependency in the `go.mod` file of the matching [Moby release](https://github.com/moby/moby/releases). For example, Docker Engine 29.4.1 references `seccomp/v0.1.0` in its [go.mod file](https://github.com/moby/moby/blob/docker-v29.4.1/go.mod), which maps to [this default profile](https://github.com/moby/profiles/blob/seccomp/v0.1.0/seccomp/default.json).
+
+Save a copy of the matching `default.json` locally as `seccomp-profile.json` before editing it.
+
+### Allow the required system calls
+
+Find the existing rules that conditionally allow these six system calls based on Linux capabilities:
+
+| System call     | Purpose                                           |
+| --------------- | ------------------------------------------------- |
+| `fanotify_init` | Initialize filesystem event monitoring            |
+| `setdomainname` | Set the NIS domain name                           |
+| `sethostname`   | Set the hostname                                  |
+| `setns`         | Join an existing namespace                        |
+| `unshare`       | Create separate execution contexts and namespaces |
+| `vhangup`       | Simulate a terminal hangup                        |
+
+Remove those six names from their capability-gated rules, then add an unconditional allow rule inside the `syscalls` array:
+
+```json copy
+{
+  "names": [
+    "fanotify_init",
+    "setdomainname",
+    "sethostname",
+    "setns",
+    "unshare",
+    "vhangup"
+  ],
+  "action": "SCMP_ACT_ALLOW"
+}
+```
+
+If a rule you edited still contains other system calls, leave those calls and their restrictions intact. If removing those six names leaves a rule with an empty `names` array, delete that empty rule.
+
+### Update the `clone` rules
+
+Chromium relies on Linux namespaces to isolate its renderer processes. Docker's default seccomp profile filters namespace creation flags on `clone`, which prevents the sandbox from starting without `SYS_ADMIN`.
+
+Remove `clone` from its capability-gated rule and replace its argument-filtered rules (including any architecture-specific variants) with a single unconditional allow rule:
+
+```json copy
+{
+  "names": ["clone"],
+  "action": "SCMP_ACT_ALLOW"
+}
+```
+
+Leave the existing `clone3` rules, `defaultAction`, architecture mappings, and all other syscall restrictions untouched. Note that both JSON snippets above are individual entries that belong inside the top-level `syscalls` array of a complete profile.
+
+<Callout type="warning">
+  Allowing `clone` unconditionally permits additional namespace creation
+  attempts. Seccomp rules do not grant Linux capabilities—kernel permission
+  checks and host security policies still apply.
+</Callout>
+
+### Reference profile
+
+You can compare your edits against the [example seccomp profile](https://github.com/Mintplex-Labs/anything-llm/blob/38030494fbbfb86f26378767aefd33077b31a139/docker/seccomp-profile.json) in the main AnythingLLM repository, which is based on Moby's `seccomp/v0.3.0` profile.
+
+<Callout type="warning">
+  The reference file is a pinned snapshot and does not pick up future updates to
+  Docker's default seccomp profile. When you upgrade Docker Engine, diff against
+  the new default and rebuild your custom profile if needed.
+</Callout>
+
+## Running AnythingLLM
+
+Both examples below assume `seccomp-profile.json` sits in your current working directory. They use the published AnythingLLM image, persistent storage, and a loopback-only port binding (`127.0.0.1:3001`), so the instance is only reachable from the host itself. Use `3001:3001` instead if other machines need to reach it, or put a reverse proxy in front.
+
+### Docker CLI
+
+Pull the latest image:
+
+```shell copy
+docker pull mintplexlabs/anythingllm:latest
+```
+
+Create a persistent storage directory and `.env` file:
+
+```bash copy showLineNumbers
+export STORAGE_LOCATION="$HOME/anythingllm"
+mkdir -p "$STORAGE_LOCATION"
+touch "$STORAGE_LOCATION/.env"
+```
+
+Start the container with the custom seccomp profile and without `--cap-add SYS_ADMIN`:
+
+```bash copy showLineNumbers
+docker run -d \
+  --name anythingllm \
+  -p 127.0.0.1:3001:3001 \
+  --security-opt "seccomp=$(pwd)/seccomp-profile.json" \
+  --security-opt "no-new-privileges:true" \
+  -v "${STORAGE_LOCATION}:/app/server/storage" \
+  -v "${STORAGE_LOCATION}/.env:/app/server/.env" \
+  -e STORAGE_DIR=/app/server/storage \
+  mintplexlabs/anythingllm:latest
+```
+
+Open [http://localhost:3001](http://localhost:3001) once the container is running.
+
+### Docker Compose
+
+Create the following directory layout:
+
+```text
+anythingllm/
+├── compose.yaml
+├── seccomp-profile.json
+└── storage/
+    └── .env
+```
+
+Add this configuration to `compose.yaml`:
+
+```yaml copy showLineNumbers
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    container_name: anythingllm
+    ports:
+      - "127.0.0.1:3001:3001"
+    security_opt:
+      - "seccomp=./seccomp-profile.json"
+      - "no-new-privileges:true"
+    volumes:
+      - "./storage:/app/server/storage"
+      - "./storage/.env:/app/server/.env"
+    environment:
+      STORAGE_DIR: /app/server/storage
+```
+
+Validate the file and start the container:
+
+```shell copy
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+```
+
+Open [http://localhost:3001](http://localhost:3001) to access AnythingLLM.
+
+<Callout type="info">
+  If you are migrating an existing setup, point the volumes at your existing
+  storage directory and `.env` file, and remove `--cap-add SYS_ADMIN` (Docker
+  CLI) or the `SYS_ADMIN` entry under `cap_add` (Docker Compose).
+</Callout>
+
+## Verifying the configuration
+
+### Check container capabilities
+
+Verify that no extra capabilities were added:
+
+```shell copy
+docker inspect anythingllm --format '{{json .HostConfig.CapAdd}}'
+```
+
+The output should be `null` or `[]`, confirming `SYS_ADMIN` is not present.
+
+### Check seccomp and no-new-privileges
+
+Inspect the runtime status of the container's main process:
+
+```shell copy
+docker exec anythingllm grep -E "NoNewPrivs|Seccomp" /proc/1/status
+```
+
+You should see:
+
+```text
+NoNewPrivs:     1
+Seccomp:        2
+```
+
+- `NoNewPrivs: 1` confirms the no-new-privileges restriction is active.
+- `Seccomp: 2` confirms seccomp filter mode (`SECCOMP_MODE_FILTER`) is enabled.
+
+### Verify website scraping
+
+A container can start normally and still fail inside Chromium when it tries to load a page. Test scraping directly before relying on the setup:
+
+1. Open AnythingLLM and select or create a workspace.
+2. Open the document uploader and choose **Website Link**.
+3. Submit `https://example.com` and wait for processing to finish.
+4. Confirm the imported document contains the page content.
+
+You can also test scraping from an agent chat if the web scraping skill is enabled. If anything looks wrong, check the container logs:
+
+```shell copy
+docker logs --tail 200 anythingllm
+```
+
+Or with Docker Compose:
+
+```shell copy
+docker compose logs --tail 200 anythingllm
+```
+
+## Host requirements and limitations
+
+Chromium's user namespace sandbox requires the host kernel to permit unprivileged user namespaces. Some Linux distributions restrict this by default:
+
+- **Ubuntu 23.10 and later (including Ubuntu 24.04):** AppArmor may restrict unprivileged user namespaces via `kernel.apparmor_restrict_unprivileged_userns=1`.
+- **Hardened kernels:** Some hosts disable user namespaces completely with `user.max_user_namespaces=0`.
+
+On a native Linux host, check both settings with:
+
+```shell copy
+sysctl user.max_user_namespaces
+sysctl kernel.apparmor_restrict_unprivileged_userns
+```
+
+The AppArmor sysctl only exists on distributions that ship that policy. On Docker Desktop, Linux containers run inside a managed VM whose namespace and security settings may differ from a native Linux host.
+
+<Callout type="warning">
+  Do not disable host-wide security protections just to make this profile work.
+  If your host blocks unprivileged user namespaces, stick with the standard
+  Docker installation or talk with your system administrator about host-level
+  policy options.
+</Callout>
+
+## Troubleshooting
+
+### Chromium reports "No usable sandbox"
+
+If AnythingLLM runs but website imports fail, check the collector logs:
+
+```shell copy
+docker logs --tail 300 anythingllm
+```
+
+If you see `No usable sandbox!`, Chromium could not initialize its sandbox. Double-check that:
+
+- The custom seccomp profile is actually applied to the container.
+- The profile matches your Docker Engine version.
+- The required syscalls (`fanotify_init`, `setdomainname`, `sethostname`, `setns`, `unshare`, `vhangup`, and `clone`) are allowed unconditionally.
+- The host allows unprivileged user namespace creation and AppArmor is not blocking it.
+
+If the host policy prevents sandboxing without `SYS_ADMIN`, use the [standard Docker installation](/installation-docker/local-docker) instead.
+
+### Docker cannot load the seccomp profile
+
+If the container fails to start, verify that:
+
+- `seccomp-profile.json` exists at the path you passed and is readable by the Docker CLI.
+- The file contains valid JSON and is a complete seccomp profile, not just the partial snippets above.
+- The profile format is compatible with your Docker Engine version.
+
+With Docker Compose, confirm the relative path resolves properly from the directory containing `compose.yaml`.
+
+### Last resort: disabling the Chromium sandbox
+
+AnythingLLM lets you pass extra Chromium launch flags through `ANYTHINGLLM_CHROMIUM_ARGS`.
+
+<Callout type="error">
+  Disabling Chromium's sandbox removes a critical security boundary and
+  increases the risk when processing untrusted web content. Only use this
+  fallback as a last resort after weighing the security impact.
+</Callout>
+
+```env copy
+ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
+```
+
+Recreate the container after changing environment variables. Avoid this option in deployments that scrape untrusted websites, and prefer a setup that keeps Chromium's sandbox enabled.
+
+## Additional resources
+
+- [Local Docker Installation](/installation-docker/local-docker)
+- [Docker seccomp security profiles](https://docs.docker.com/engine/security/seccomp/)
+- [Moby seccomp profiles](https://github.com/moby/profiles/tree/main/seccomp)
+- [Example AnythingLLM seccomp profile](https://github.com/Mintplex-Labs/anything-llm/blob/38030494fbbfb86f26378767aefd33077b31a139/docker/seccomp-profile.json)
+- [Docker security overview](https://docs.docker.com/engine/security/)
