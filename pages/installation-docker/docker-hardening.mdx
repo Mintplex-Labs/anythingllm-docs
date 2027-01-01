@@ -120,7 +120,7 @@ You can compare your edits against the [example seccomp profile](https://github.
 
 ## Running AnythingLLM
 
-Both examples below assume `seccomp-profile.json` sits in your current working directory. They use the published AnythingLLM image, persistent storage, and a loopback-only port binding (`127.0.0.1:3001`).
+Both examples below assume `seccomp-profile.json` sits in your current working directory. They use the published AnythingLLM image, persistent storage, and a loopback-only port binding (`127.0.0.1:3001`), so the instance is only reachable from the host itself. Use `3001:3001` instead if other machines need to reach it, or put a reverse proxy in front.
 
 ### Docker CLI
 
